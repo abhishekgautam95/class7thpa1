@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberQuest: Class 7 AI & Robotics Platform</title>
+  
+  <!-- FontAwesome Icons for visual quality -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Particle Network -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-blob blob-blue"></div>
+    <div class="bg-blob blob-purple"></div>
+    <div class="bg-blob blob-cyan"></div>
+  </div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-container">
+    
+    <!-- ================= SCREEN 1: LOADING SCREEN ================= -->
+    <main id="screen-loading" class="screen active">
+      <div class="glass-panel loading-content">
+        <div class="loading-logo-area">
+          <div class="loading-ring" aria-hidden="true"></div>
+          <div class="loading-ring-inner" aria-hidden="true"></div>
+          <i class="fas fa-brain loading-icon" aria-hidden="true"></i>
+        </div>
+        <div class="loading-bar-wrapper">
+          <div id="load-progress-fill" class="loading-bar-fill"></div>
+        </div>
+        <p id="load-percent" class="loading-text">0% INITIALIZING NEURAL PATHS</p>
+      </div>
+    </main>
+
+    <!-- ================= SCREEN 2: WELCOME SCREEN ================= -->
+    <main id="screen-welcome" class="screen">
+      <div class="welcome-grid">
+        <div class="welcome-info">
+          <span class="welcome-badge">CyberQuest AI</span>
+          <h1 class="welcome-title">Sync Your Mind With the AI Matrix</h1>
+          <p class="welcome-desc">Welcome to the Class 7 AI & Robotics Championship. Probe your knowledge on NLP algorithms, website synthesis via Google Sites, and data statistics ethics.</p>
+          
+          <div class="daily-challenge-box" aria-live="polite">
+            <div class="daily-icon"><i class="fas fa-trophy"></i></div>
+            <div class="daily-info">
+              <h4>Daily Mission</h4>
+              <p>Answer 5 questions correctly in a row to earn +50 XP bonus!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel welcome-form">
+          <h3>Student Synchronization</h3>
+          <form id="welcome-form">
+            <div class="form-group">
+              <label for="student-name">Student Full Name</label>
+              <input type="text" id="student-name" class="form-input" placeholder="e.g. Abhishek Kumar" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="roll-number">Roll Number / Registry Code</label>
+              <input type="text" id="roll-number" class="form-input" placeholder="e.g. AI-7094" required>
+            </div>
+
+            <div class="form-group">
+              <label for="student-class">Training Class</label>
+              <select id="student-class" class="form-input">
+                <option value="7" selected>Class 7 (AI & Robotics)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-cyber" style="margin-top: 10px;">
+              Synchronize Core <i class="fas fa-sync-alt"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= SCREEN 3: INSTRUCTIONS SCREEN ================= -->
+    <main id="screen-instructions" class="screen">
+      <div class="glass-panel instr-content">
+        <div class="instr-header">
+          <h2>Neural Core Calibration</h2>
+          <p style="color: var(--primary-cyan);">Verify operational parameters before initializing the test sequence.</p>
+        </div>
+
+        <div class="instr-grid">
+          <div class="glass-panel instr-card">
+            <div class="instr-card-icon"><i class="fas fa-clock"></i></div>
+            <h3>30 Minutes</h3>
+            <p>Chronometer runs continuously. Autocommit on expiration.</p>
+          </div>
+          <div class="glass-panel instr-card">
+            <div class="instr-card-icon"><i class="fas fa-list-ol"></i></div>
+            <h3>60 questions</h3>
+            <p>Balanced across Google Sites, NLP, and Data Ethics.</p>
+          </div>
+          <div class="glass-panel instr-card">
+            <div class="instr-card-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Zero Penalties</h3>
+            <p>No negative marks. Guessing is strategically viable.</p>
+          </div>
+        </div>
+
+        <div class="badge-showcase">
+          <h3>Collectable Badges of Honor</h3>
+          <div class="badge-grid">
+            <div class="badge-item">
+              <div class="badge-icon">🌐</div>
+              <span class="badge-name">Website Wizard</span>
+            </div>
+            <div class="badge-item">
+              <div class="badge-icon">💬</div>
+              <span class="badge-name">NLP Detective</span>
+            </div>
+            <div class="badge-item">
+              <div class="badge-icon">🧭</div>
+              <span class="badge-name">AI Explorer</span>
+            </div>
+            <div class="badge-item">
+              <div class="badge-icon">🛡️</div>
+              <span class="badge-name">Data Guardian</span>
+            </div>
+            <div class="badge-item">
+              <div class="badge-icon">🧠</div>
+              <span class="badge-name">AI Master</span>
+            </div>
+            <div class="badge-item">
+              <div class="badge-icon">🤖</div>
+              <span class="badge-name">Robot Genius</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="instr-actions" style="margin-top: 40px;">
+          <button class="btn-cyber btn-secondary" onclick="QuizApp.showScreen('screen-welcome')">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+          <button id="start-quiz-btn" class="btn-cyber">
+            Load Interface <i class="fas fa-play"></i>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= SCREEN 4: QUIZ SCREEN ================= -->
+    <main id="screen-quiz" class="screen">
+      <div class="quiz-layout">
+        
+        <!-- Quiz Header Stats -->
+        <header class="glass-panel quiz-header">
+          <div class="quiz-user-info">
+            <div class="avatar-mini" id="mini-avatar">7</div>
+            <div class="user-text">
+              <h4 id="user-display-name">A. Kumar</h4>
+              <p>Class 7 AI Pilot</p>
+            </div>
+          </div>
+
+          <div class="quiz-quick-stats">
+            <div class="stat-pill timer-pill" id="timer-pill" aria-live="polite">
+              <i class="far fa-clock"></i> <span id="timer-value">30:00</span>
+            </div>
+            <div class="stat-pill" style="color: var(--warning); border-color: rgba(245, 158, 11, 0.3);">
+              <i class="fas fa-star"></i> <span id="stat-xp">0</span> XP
+            </div>
+            <div class="stat-pill" style="color: var(--primary-cyan); border-color: rgba(0, 245, 212, 0.3);">
+              <i class="fas fa-bullseye"></i> <span id="stat-score">0</span>/60
+            </div>
+          </div>
+
+          <div class="controls-group">
+            <button id="toggle-contrast" class="btn-icon" title="Toggle High Contrast" aria-label="Toggle High Contrast"><i class="fas fa-adjust"></i></button>
+            <button id="toggle-sound" class="btn-icon" title="Toggle Sound" aria-label="Toggle Sound"><i class="fas fa-volume-up"></i></button>
+          </div>
+        </header>
+
+        <!-- Quiz Left Panel (Main Question Card) -->
+        <section class="quiz-main-panel">
+          <div class="glass-panel progress-container">
+            <div class="progress-header">
+              <span class="progress-title">Matrix Completion</span>
+              <span id="progress-percent-val" class="progress-percent">0%</span>
+            </div>
+            <div class="bar-bg">
+              <div id="progress-bar-fill" class="bar-fill"></div>
+            </div>
+            <div class="xp-container">
+              <span class="xp-label">LVL UP PROGRESS</span>
+              <div class="xp-bar-bg">
+                <div id="xp-bar-fill" class="xp-bar-fill"></div>
+              </div>
+              <span id="progress-xp-val" style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">0 XP</span>
+            </div>
+          </div>
+
+          <div class="glass-panel question-card">
+            <div class="question-tag-bar">
+              <span class="chapter-tag"><i class="fas fa-microchip"></i> Q. <span id="q-current-num">1</span>/60</span>
+              <span id="q-chapter" class="chapter-tag">Chapter 1: Design with Google Sites</span>
+              <span id="q-difficulty" class="difficulty-tag easy">Easy</span>
+            </div>
+            
+            <h2 id="q-text" class="question-text">
+              What is a website primarily composed of?
+            </h2>
+
+            <div id="q-options" class="options-grid">
+              <!-- Options dynamically populated by JavaScript -->
+            </div>
+          </div>
+
+          <div class="quiz-actions">
+            <div class="actions-left">
+              <button id="btn-bookmark" class="btn-cyber btn-secondary">
+                <i class="far fa-star"></i> Bookmark
+              </button>
+              <button id="btn-flag" class="btn-cyber btn-secondary">
+                <i class="far fa-flag"></i> Flag
+              </button>
+            </div>
+            <div class="actions-right">
+              <button id="btn-prev" class="btn-cyber btn-secondary" disabled>
+                <i class="fas fa-arrow-left"></i> Previous
+              </button>
+              <button id="btn-next" class="btn-cyber">
+                Next Question <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quiz Right Panel (Palette & Actions) -->
+        <aside class="quiz-side-panel">
+          <div class="glass-panel palette-card">
+            <h3>
+              <span>Question Palette</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);"><span id="stat-remaining">60</span> Left</span>
+            </h3>
+            
+            <div id="palette-grid" class="palette-grid">
+              <!-- Grid buttons populated by JS -->
+            </div>
+
+            <div class="palette-legend">
+              <div class="legend-item"><span class="legend-color l-unvisited"></span><span>Unvisited</span></div>
+              <div class="legend-item"><span class="legend-color l-visited"></span><span>Visited</span></div>
+              <div class="legend-item"><span class="legend-color l-answered"></span><span>Answered</span></div>
+              <div class="legend-item"><span class="legend-color l-bookmarked"></span><span>Bookmarked</span></div>
+              <div class="legend-item"><span class="legend-color l-flagged"></span><span>Flagged</span></div>
+            </div>
+          </div>
+
+          <div class="sidebar-actions">
+            <button id="btn-submit-review" class="btn-cyber" style="background: linear-gradient(135deg, var(--primary-pink), var(--primary-purple)); box-shadow: var(--shadow-purple);">
+              Submit Test Matrix <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- ================= SCREEN 5: RESULT SCREEN ================= -->
+    <main id="screen-result" class="screen">
+      <div class="glass-panel result-header-card">
+        <h2 id="r-congrats-text" class="result-congrats success">Congratulations! Mission Completed!</h2>
+        <p>You have successfully synthesized the Class 7 AI & Robotics Knowledge Grid.</p>
+        
+        <div id="r-badge-earned" class="result-badge-earned">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <section class="metrics-grid">
+        <div class="glass-panel metric-card">
+          <div id="r-total-score" class="metric-val">0/60</div>
+          <div class="metric-label">Total Score</div>
+        </div>
+        <div class="glass-panel metric-card">
+          <div id="r-percentage" class="metric-val">0%</div>
+          <div class="metric-label">Percentage</div>
+        </div>
+        <div class="glass-panel metric-card">
+          <div id="r-accuracy" class="metric-val">0%</div>
+          <div class="metric-label">Accuracy</div>
+        </div>
+        <div class="glass-panel metric-card">
+          <div id="r-grade" class="metric-val">F</div>
+          <div class="metric-label">Evaluated Grade</div>
+        </div>
+      </section>
+
+      <div class="results-body-grid">
+        <!-- Performance breakdown -->
+        <article class="glass-panel analysis-card">
+          <h3>Performance Analysis</h3>
+          
+          <div class="analysis-section">
+            <h4>Chapter-wise Performance</h4>
+            <div id="chapter-analysis-bars">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="analysis-section">
+            <h4>Topic Breakdown</h4>
+            <div style="margin-bottom:15px;">
+              <span style="font-size:0.8rem;color:var(--success);font-weight:600;display:block;margin-bottom:5px;">Strong Domains:</span>
+              <div id="strong-topics" class="topics-list"></div>
+            </div>
+            <div>
+              <span style="font-size:0.8rem;color:var(--error);font-weight:600;display:block;margin-bottom:5px;">Improvement Needed:</span>
+              <div id="weak-topics" class="topics-list"></div>
+            </div>
+          </div>
+
+          <div class="analysis-section">
+            <h4>AI Advisory Recommendation</h4>
+            <div class="ai-recommendations">
+              <i class="fas fa-robot text-cyan" style="font-size:1.2rem;margin-right:8px;vertical-align:middle;"></i>
+              <span id="ai-rec-text">Diagnostic processing...</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Leaderboard -->
+        <article class="glass-panel leaderboard-card">
+          <h3>
+            <span>High Score Leaderboard</span>
+            <i class="fas fa-medal text-warning" aria-hidden="true"></i>
+          </h3>
+          <div class="leaderboard-table-container">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Student</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Time Taken</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-rows">
+                <!-- Rows added dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <!-- Quick stats row -->
+      <section class="glass-panel" style="padding: 20px 40px; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px; margin-bottom: 25px;">
+        <span style="font-size:0.9rem; color:var(--text-muted);"><i class="fas fa-check text-success"></i> Correct: <strong id="r-correct" class="text-light">0</strong></span>
+        <span style="font-size:0.9rem; color:var(--text-muted);"><i class="fas fa-times text-danger"></i> Incorrect: <strong id="r-wrong" class="text-light">0</strong></span>
+        <span style="font-size:0.9rem; color:var(--text-muted);"><i class="fas fa-minus text-warning"></i> Skipped: <strong id="r-skipped" class="text-light">0</strong></span>
+        <span style="font-size:0.9rem; color:var(--text-muted);"><i class="fas fa-clock text-cyan"></i> Duration: <strong id="r-time-taken" class="text-light">0s</strong></span>
+        <span style="font-size:0.9rem; color:var(--text-muted);"><i class="fas fa-bolt text-warning"></i> XP Awarded: <strong id="r-xp-earned" class="text-light">0 XP</strong></span>
+      </section>
+
+      <div class="result-actions">
+        <button id="btn-restart" class="btn-cyber btn-secondary">
+          Restart Simulation <i class="fas fa-redo"></i>
+        </button>
+        <button id="btn-view-cert" class="btn-cyber">
+          Generate Certificate <i class="fas fa-certificate"></i>
+        </button>
+      </div>
+    </main>
+
+    <!-- ================= SCREEN 6: CERTIFICATE SCREEN ================= -->
+    <main id="screen-certificate" class="screen">
+      <div class="cert-screen-wrapper">
+        
+        <div class="cert-outer-box" id="print-certificate">
+          <div class="cert-inner-box">
+            <!-- Corners -->
+            <div class="cert-corner corner-tl"></div>
+            <div class="cert-corner corner-tr"></div>
+            <div class="cert-corner corner-bl"></div>
+            <div class="cert-corner corner-br"></div>
+            
+            <header class="cert-header">
+              <div class="cert-title-top">CyberQuest Academy Certification</div>
+              <h2 class="cert-main-title">Certificate of Achievement</h2>
+              <div class="cert-subtitle">Artificial Intelligence & Robotics Division (Class 7)</div>
+            </header>
+
+            <section class="cert-recipient">
+              <div style="font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;">This certificate is proudly presented to</div>
+              <div id="c-student-name" class="cert-name">Abhishek Kumar</div>
+              <div style="font-size: 0.95rem; color: var(--text-muted);">Roll Number Registry Code: <strong id="c-roll" style="color: var(--primary-cyan);">AI-7094</strong></div>
+            </section>
+
+            <section class="cert-details">
+              Has completed the operational curriculum validation matrix with a score of <strong id="c-correct">0</strong> out of 60 questions, achieving an aggregated efficiency level of <strong id="c-pct">0</strong>% and an evaluated grade rating of <strong id="c-grade">A+</strong>.
+            </section>
+
+            <footer class="cert-footer">
+              <div class="cert-signature-box">
+                <div class="cert-sig-img">Antigravity AI</div>
+                <div class="cert-sig-line">EVALUATION SYSTEM DIRECTOR</div>
+              </div>
+              
+              <div class="cert-badge-stamp" id="c-stamp">
+                <div class="cert-stamp-inner">
+                  <span id="c-stamp-badge" style="font-size: 2.2rem; transform: rotate(-15deg); display: inline-block;">🧠</span>
+                </div>
+              </div>
+
+              <div class="cert-signature-box">
+                <div class="cert-sig-img">Class 7 AI Committee</div>
+                <div class="cert-sig-line">CURRICULUM ARCHITECT</div>
+              </div>
+            </footer>
+
+            <div class="cert-meta-info">
+              <span>DATE SECURED: <strong id="c-date" style="color:var(--text-light);">July 29, 2026</strong></span>
+              <span>VERIFICATION ID: <strong id="c-id" style="color:var(--text-light);">CERT-AI-7-948A2D</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-actions no-print">
+          <button id="btn-close-cert" class="btn-cyber btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Result
+          </button>
+          <button id="btn-print-cert" class="btn-cyber">
+            Print / Save PDF <i class="fas fa-print"></i>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= DIALOGS AND OVERLAYS ================= -->
+  
+  <!-- Submit Confirmation Dialog Modal -->
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glass-panel modal-box">
+      <div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <h2 id="modal-title">Operational Submit Sequence</h2>
+      <p>Confirm connection termination. Locked answers cannot be modified.</p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left; margin-bottom: 25px; font-size: 0.85rem; padding: 10px; background: rgba(255,255,255,0.02); border-radius: 10px;">
+        <div>Answered: <strong id="modal-answered" class="text-light">0</strong>/60</div>
+        <div>Unanswered: <strong id="modal-unanswered" class="text-light">0</strong>/60</div>
+        <div>Bookmarked: <strong id="modal-bookmarked" style="color:var(--primary-cyan);">0</strong></div>
+        <div>Flagged: <strong id="modal-flagged" style="color:var(--primary-pink);">0</strong></div>
+      </div>
+
+      <div class="modal-buttons">
+        <button id="modal-cancel" class="btn-cyber btn-secondary">Abort Sequence</button>
+        <button id="modal-confirm" class="btn-cyber">Final Submit <i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebration Popup Overlay -->
+  <div id="celeb-overlay" class="celebration-overlay" role="dialog" aria-modal="true">
+    <div class="glass-panel celeb-card">
+      <h2 id="celeb-title" class="celeb-title">LEVEL UP!</h2>
+      <div class="celeb-badge-area">
+        <div class="celeb-glow-ring" aria-hidden="true"></div>
+        <div id="celeb-icon" class="celeb-icon">⚡</div>
+      </div>
+      <h3 id="celeb-subtitle" class="celeb-subtitle">LEVEL 2</h3>
+      <p id="celeb-desc" class="celeb-desc">You unlocked a new rank in the intelligence matrix!</p>
+      <button id="celeb-continue-btn" class="btn-cyber">
+        Proceed Sequence <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Question Bank -->
+  <script src="questions.js"></script>
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>
